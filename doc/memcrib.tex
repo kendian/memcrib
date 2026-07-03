@@ -1,0 +1,101 @@
+% memcrib strategy sheet -- fresh LaTeX layout, content in the top half of a
+% letter page. build: latexmk -pdf memcrib.tex   (or: pdflatex memcrib.tex)
+\documentclass[10pt]{article}
+\usepackage[letterpaper,top=0.55in,left=0.6in,right=0.6in,textheight=5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}  % sans-serif throughout
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{xcolor}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\definecolor{faint}{gray}{0.55}
+
+% tight numbered list
+\newlist{steps}{enumerate}{1}
+\setlist[steps]{nosep, topsep=2pt, leftmargin=1.7em, label=\arabic*.}
+
+% panel title (no underline) and sub-heading
+\newcommand{\panel}[1]{{\large\bfseries #1}\par\vspace{7pt}}
+\newcommand{\sub}[1]{\par\vspace{6pt}{\bfseries #1}\par\vspace{2pt}}
+% numbered rules with a right-aligned loss-budget column. the name column is
+% fixed to the widest rule name across BOTH lists, so the dealer and pone budget
+% columns line up at the same position.
+\newlength{\namewidth}\newlength{\tmpw}
+\settowidth{\namewidth}{Two non-5s (keep a 5)}
+\settowidth{\tmpw}{A ten-card, but no 5}\ifdim\tmpw>\namewidth\setlength{\namewidth}{\tmpw}\fi
+\newcommand{\nm}[1]{\makebox[\namewidth][l]{#1}}
+\newcommand{\ruletab}[1]{\par\hspace*{1.4em}%
+  {\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.0}%
+   \begin{tabular}{@{}r@{.\ }l@{\hspace{1.1em}}r@{}}#1\end{tabular}}\par}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries memcrib}\\[2pt]
+  {\small a memorable cribbage strategy}
+\end{center}
+\vspace{6pt}
+
+\begin{tabular}{@{}p{\dimexpr0.5\textwidth-1.1em-0.3pt\relax}@{\hspace{1.1em}}%
+  !{\color{faint}\vrule width 0.4pt}@{\hspace{1.1em}}%
+  p{\dimexpr0.5\textwidth-1.1em-0.3pt\relax}@{}}
+
+% ---- left: Discard ----
+\panel{Discard}
+\sub{Rules --- Dealer}
+\ruletab{
+1 & \nm{Sum to 15} & $\le$1\\
+2 & \nm{Any pair} & $\le$1\\
+3 & \nm{Sum to 5} & $\le$1\\
+4 & \nm{Adjacent (gap 1)} & 0\\
+5 & \nm{Gap of 2} & 0\\
+6 & \nm{Contains a 5} & $\le$2\\
+7 & \nm{Keep the max value} & 0\\
+}
+\sub{Rules --- Pone}
+\ruletab{
+1 & \nm{10-K} & 0\\
+2 & \nm{Q-K} & 0\\
+3 & \nm{A ten-card, but no 5} & $\le$1\\
+4 & \nm{Two non-5s (keep a 5)} & $\le$2\\
+5 & \nm{Keep the max value} & 0\\
+}
+\sub{Tiebreakers}
+\begin{steps}
+  \item Keep the most points
+  \item Most disconnected (largest gap)
+  \item Lowest low card
+\end{steps}
+
+&
+
+% ---- right: Pegging ----
+\panel{Pegging}
+\sub{Rule}
+Play a card that scores the most points.
+\sub{Tiebreakers --- Leading}
+\begin{steps}
+  \item Not a 5
+  \item From a pair
+  \item Leave the count under 5
+  \item A ten-card
+  \item Highest rank
+\end{steps}
+\sub{Tiebreakers --- Following}
+\begin{steps}
+  \item Leave the count under 5
+  \item Don't leave the count at 5 / 10 / 21
+  \item Don't make a pair
+  \item From a pair
+  \item Highest rank
+\end{steps}
+
+\end{tabular}
+
+\vfill
+{\color{faint}\hrule height 0.3pt}  % fold/cut line at the half-sheet mark
+
+\end{document}

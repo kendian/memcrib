@@ -1,0 +1,32 @@
+[project]
+name = "memcrib"
+version = "0.1.0"
+description = "A memorable cribbage strategy"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pyright", "ruff"]
+
+[project.scripts]
+memcrib-coach = "memcrib.coach.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pyright]
+include = ["src", "tests", "scripts"]
+# compare_ref.py imports Moulton's framework from a local clone, so it can't typecheck
+exclude = ["scripts/compare_ref.py"]
+
+[tool.ruff]
+src = ["src", "tests"]
